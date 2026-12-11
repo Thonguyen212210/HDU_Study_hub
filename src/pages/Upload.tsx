@@ -1,6 +1,6 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { Button, Card, Modal, Notice, PageHeader, ProgressBar, copyText } from '../components/ui';
-import { EXT_ICON, startSample } from '../components/docs';
+import { FileBadge, startSample } from '../components/docs';
 import { ACCEPT, getExt } from '../lib/fileReaders';
 import { batchSummary, cancelJob, clearFinishedJobs, getJobs, prepareFiles, retryJob, startFiles, subscribeJobs, type Job } from '../lib/ingest';
 import { formatLog, getLog, subscribeLog, clearLog } from '../lib/log';
@@ -210,7 +210,7 @@ function JobRow({ job }: { job: Job }) {
   return (
     <li className="py-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-2xl">{EXT_ICON[getExt(job.name)] ?? '📄'}</span>
+        <FileBadge ext={getExt(job.name)} size="sm" />
         <div className="min-w-0 flex-1">
           <div className="truncate font-medium">{job.name}</div>
           <div className="text-sm text-slate-500">

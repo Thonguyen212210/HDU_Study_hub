@@ -5,20 +5,19 @@ import { sampleFile, SAMPLE_NAME } from '../lib/sample';
 import { getState } from '../lib/store';
 import { navigate } from '../lib/router';
 
-export const EXT_ICON: Record<string, string> = {
-  pdf: '📕',
-  docx: '📘',
-  pptx: '📙',
-  xlsx: '📗',
-  csv: '📗',
-  txt: '📄',
-  md: '📄',
-  jpg: '🖼️',
-  jpeg: '🖼️',
-  png: '🖼️',
-  webp: '🖼️',
-  heic: '🖼️',
-};
+const EXT_LABEL: Record<string, string> = { jpeg: 'JPG', markdown: 'MD' };
+
+/** Nhãn loại tệp đơn sắc (thay cho emoji nhiều màu). */
+export function FileBadge({ ext, size = 'md' }: { ext: string; size?: 'sm' | 'md' | 'lg' }) {
+  const label = (EXT_LABEL[ext] ?? ext ?? '').toUpperCase().slice(0, 4) || 'TXT';
+  const box = { sm: 'h-10 w-10 text-[0.65rem]', md: 'h-12 w-12 text-xs', lg: 'h-14 w-14 text-sm' }[size];
+  return (
+    <span className={`relative grid shrink-0 place-items-center rounded-lg border border-slate-300 bg-slate-50 font-mono font-semibold tracking-wide text-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white ${box}`} aria-hidden="true">
+      <span className="absolute top-0 right-0 h-2.5 w-2.5 rounded-bl-[3px] border-b border-l border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-950" />
+      {label}
+    </span>
+  );
+}
 
 export function DocStatus({ doc }: { doc: DocRecord }) {
   switch (doc.status) {

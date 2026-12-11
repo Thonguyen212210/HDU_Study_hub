@@ -126,3 +126,66 @@ mark.kw {
     padding-bottom: 2rem;
   }
 }
+
+/* Chuyển động nhẹ khi đổi trang / tab / mở hộp thoại */
+@keyframes sm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: sm-fade-up 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.fade-in {
+  animation: sm-fade 0.22s ease-out both;
+}
+.pop-in {
+  animation: sm-pop 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+/* Các khối trong trang hiện lần lượt */
+.stagger > * {
+  animation: sm-fade-up 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.stagger > *:nth-child(n + 5) {
+  animation-delay: 0.16s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .fade-in,
+  .pop-in,
+  .stagger > * {
+    animation: none;
+  }
+}

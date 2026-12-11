@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge, Button, Card, Choice, EmptyState, ErrorBox, Highlight, Notice, ProgressBar, Skeleton, Spinner, MasteryBadge } from '../components/ui';
-import { DocStatus, EXT_ICON } from '../components/docs';
+import { DocStatus, FileBadge } from '../components/docs';
 import { useStore, rememberDefaults, saveSet, isDocUsable } from '../lib/store';
 import { navigate, useRoute } from '../lib/router';
 import { analyzeDoc } from '../lib/ingest';
@@ -45,7 +45,7 @@ export function DocPage({ id }: { id?: string }) {
 
   return (
     <div>
-      <a href="#/library" className="mb-3 inline-flex min-h-[44px] items-center text-slate-500 hover:text-primary">
+      <a href="#/library" className="mb-2 inline-flex min-h-[44px] items-center text-slate-500 hover:text-slate-950 dark:hover:text-white">
         ← Thư viện
       </a>
       <DocHeader doc={doc} />
@@ -73,43 +73,56 @@ export function DocPage({ id }: { id?: string }) {
           </div>
         </div>
       ) : (
-        <>
-          <div className="sticky top-0 z-20 -mx-4 mt-6 overflow-x-auto border-b border-slate-200 bg-page/95 px-4 backdrop-blur md:-mx-8 md:px-8 dark:border-slate-800 dark:bg-slate-950/95" role="tablist">
-            <div className="flex gap-1">
+        <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0">
+            <div className="flex gap-1 overflow-x-auto rounded-xl border border-slate-300 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-900" role="tablist">
               {TABS.map((t) => (
                 <button
                   key={t.key}
                   role="tab"
                   aria-selected={tab === t.key}
                   onClick={() => setTab(t.key)}
-                  className={`min-h-[48px] shrink-0 border-b-2 px-4 font-medium whitespace-nowrap ${tab === t.key ? 'border-primary text-primary' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}
+                  className={`min-h-[44px] flex-1 shrink-0 rounded-lg px-4 font-medium whitespace-nowrap transition-colors duration-150 ${
+                    tab === t.key ? 'bg-white text-slate-950 shadow-[0_0_0_1px_#d8d8d8] dark:bg-slate-800 dark:text-white dark:shadow-none' : 'text-slate-500 hover:text-slate-950 dark:hover:text-white'
+                  }`}
                 >
                   {t.label}
                 </button>
               ))}
             </div>
+            <div key={tab} className="fade-in mt-5">
+              {tab === 'summary' && <SummaryTab doc={doc} onMakeQuestions={(sid) => navigate(`/doc/${doc.id}?tab=mcq${sid ? `&section=${sid}` : ''}`)} />}
+              {tab === 'mcq' && <GenerateTab key={`mcq-${presetSection}`} doc={doc} type="mcq" presetSection={presetSection} />}
+              {tab === 'fill' && <GenerateTab key={`fill-${presetSection}`} doc={doc} type="fill_blank" presetSection={presetSection} />}
+              {tab === 'sets' && <SetsTab doc={doc} />}
+            </div>
           </div>
-          <div className="mt-6">
-            {tab === 'summary' && <SummaryTab doc={doc} onMakeQuestions={(sid) => navigate(`/doc/${doc.id}?tab=mcq${sid ? `&section=${sid}` : ''}`)} />}
-            {tab === 'mcq' && <GenerateTab key={`mcq-${presetSection}`} doc={doc} type="mcq" presetSection={presetSection} />}
-            {tab === 'fill' && <GenerateTab key={`fill-${presetSection}`} doc={doc} type="fill_blank" presetSection={presetSection} />}
-            {tab === 'sets' && <SetsTab doc={doc} />}
-          </div>
-        </>
+          <DocAside doc={doc} />
+        </div>
       )}
     </div>
   );
 }
 
-function DocHeader({ doc }: { doc: DocRecord }) {
-  const attempts = useStore((s) => s.attempts);
-  const pct = mastery(answerFacts(attempts), doc.id);
+function Keywords({ words }: { words: string[] }) {
   return (
-    <Card className="p-5 md:p-6">
-      <div className="flex flex-wrap items-start gap-4">
-        <span className="text-5xl">{EXT_ICON[doc.ext] ?? '📄'}</span>
+    <div className="flex flex-wrap gap-1.5">
+      {words.map((k) => (
+        <span key={k} className="rounded-md bg-[#ffae13]/20 px-2 py-0.5 text-sm text-slate-950 dark:text-white">
+          {k}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function DocHeader({ doc }: { doc: DocRecord }) {
+  return (
+    <header>
+      <div className="flex items-start gap-4">
+        <FileBadge ext={doc.ext} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold">{doc.title}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{doc.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <Badge tone="blue">{doc.subject}</Badge>
             <DocStatus doc={doc} />
@@ -117,20 +130,16 @@ function DocHeader({ doc }: { doc: DocRecord }) {
               {doc.name} · {formatSize(doc.size)} · {formatDate(doc.createdAt)}
               {doc.pageCount ? ` · ${doc.pageCount} trang` : ''}
             </span>
-            <MasteryBadge pct={pct} />
           </div>
-          {doc.analysis?.summary && <p className="mt-3 leading-relaxed">{doc.analysis.summary}</p>}
-          {!!doc.analysis?.keywords.length && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {doc.analysis.keywords.map((k) => (
-                <span key={k} className="rounded-lg bg-yellow-100 px-2 py-0.5 text-sm text-yellow-900 dark:bg-yellow-400/20 dark:text-yellow-100">
-                  {k}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
+      {/* Màn hình hẹp: hiện tóm tắt + từ khóa ngay dưới tiêu đề (màn rộng nằm ở cột phải) */}
+      {(doc.analysis?.summary || !!doc.analysis?.keywords.length) && (
+        <div className="mt-4 space-y-3 xl:hidden">
+          {doc.analysis?.summary && <p className="leading-relaxed">{doc.analysis.summary}</p>}
+          {!!doc.analysis?.keywords.length && <Keywords words={doc.analysis.keywords} />}
+        </div>
+      )}
       {doc.warnings.length > 0 && (
         <div className="mt-4 space-y-2">
           {doc.warnings.map((w) => (
@@ -141,7 +150,7 @@ function DocHeader({ doc }: { doc: DocRecord }) {
         </div>
       )}
       {(doc.status === 'analysis_failed' || (doc.status === 'needs_retry' && isDocUsable(doc))) && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 px-4 py-3 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warn/40 bg-amber-50 px-4 py-3 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
           <span>
             {doc.status === 'needs_retry' ? 'Phân tích AI bị gián đoạn.' : `Chưa phân tích AI. ${doc.analysisError ?? ''}`} Bạn vẫn có thể tóm tắt và tạo câu hỏi.
           </span>
@@ -150,7 +159,55 @@ function DocHeader({ doc }: { doc: DocRecord }) {
           </Button>
         </div>
       )}
-    </Card>
+    </header>
+  );
+}
+
+/** Cột phải: thông tin tài liệu, các phần và mức thành thạo từng phần. */
+function DocAside({ doc }: { doc: DocRecord }) {
+  const attempts = useStore((s) => s.attempts);
+  const facts = useMemo(() => answerFacts(attempts), [attempts]);
+  const pct = mastery(facts, doc.id);
+  const sections = docSections(doc);
+  return (
+    <aside className="stagger hidden space-y-4 xl:block">
+      <Card className="p-5">
+        <div className="flex items-center justify-between">
+          <div className="eyebrow">Mức thành thạo</div>
+          <MasteryBadge pct={pct} />
+        </div>
+        {doc.analysis?.summary && <p className="mt-4 text-[0.95rem] leading-relaxed">{doc.analysis.summary}</p>}
+        {!!doc.analysis?.keywords.length && (
+          <div className="mt-4">
+            <Keywords words={doc.analysis.keywords} />
+          </div>
+        )}
+      </Card>
+      {sections.length > 0 && (
+        <Card className="overflow-hidden">
+          <div className="eyebrow px-5 pt-5 pb-2">Các phần ({sections.length})</div>
+          <ul className="max-h-[420px] overflow-auto">
+            {sections.map((s) => {
+              const p = mastery(facts, doc.id, s.id);
+              const bar = p == null ? 'bg-slate-300 dark:bg-slate-700' : p < 50 ? 'bg-bad' : p < 80 ? 'bg-warn' : 'bg-ok';
+              return (
+                <li key={s.id} className="border-t border-slate-200 first:border-t-0 dark:border-slate-800">
+                  <a href={`#/doc/${doc.id}?tab=mcq&section=${s.id}`} className="block min-h-[44px] px-5 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-[0.95rem] text-slate-950 dark:text-white">{s.title}</span>
+                      <span className="shrink-0 text-xs text-slate-400 tabular-nums">{p == null ? '–' : `${p}%`}</span>
+                    </div>
+                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                      <div className={`h-full ${bar}`} style={{ width: `${p ?? 0}%` }} />
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      )}
+    </aside>
   );
 }
 
@@ -471,42 +528,56 @@ function GenerateTab({ doc, type, presetSection }: { doc: DocRecord; type: 'mcq'
   };
 
   return (
-    <Card className="space-y-6 p-5 md:p-6">
-      <ScopePicker doc={doc} value={scope} onChange={setScope} />
-      <Choice label="Số câu" options={COUNTS.map((c) => ({ value: c, label: `${c} câu` }))} value={count} onChange={setCount} />
-      <div>
-        <Choice label="Mức độ" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
-        {suggestion && suggestion !== level && (
-          <p className="mt-2 text-sm text-slate-500">
-            💡 Dựa trên kết quả gần đây, mức <b>{LEVEL_LABEL[suggestion]}</b> phù hợp với bạn.{' '}
-            <button className="min-h-[44px] text-link hover:underline" onClick={() => setLevel(suggestion)}>
-              Chọn mức này
-            </button>
-          </p>
-        )}
-      </div>
-
-      {error && <ErrorBox message={error} onRetry={generate} />}
-
-      {busy ? (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-primary">
-            <Spinner small /> {progress.msg}
+    <Card className="overflow-hidden">
+      <div className="divide-y divide-slate-200 dark:divide-slate-800">
+        {docSections(doc).length > 1 && (
+          <div className="p-5 md:p-6">
+            <ScopePicker doc={doc} value={scope} onChange={setScope} />
           </div>
-          <ProgressBar value={progress.total ? Math.max(5, (progress.done / progress.total) * 100) : 5} />
-          <Button variant="ghost" onClick={() => ctrl.current?.abort()}>
-            Hủy
-          </Button>
+        )}
+        <div className="space-y-6 p-5 md:p-6">
+          <Choice label="Số câu" options={COUNTS.map((c) => ({ value: c, label: String(c) }))} value={count} onChange={setCount} />
+          <div>
+            <Choice label="Mức độ" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
+            {suggestion && suggestion !== level && (
+              <p className="mt-2 text-sm text-slate-500">
+                💡 Kết quả gần đây cho thấy mức <b>{LEVEL_LABEL[suggestion]}</b> hợp với bạn.{' '}
+                <button className="min-h-[44px] text-link hover:underline" onClick={() => setLevel(suggestion)}>
+                  Chọn mức này
+                </button>
+              </p>
+            )}
+          </div>
         </div>
-      ) : (
-        <Button variant="primary" size="lg" onClick={generate} className="w-full sm:w-auto">
-          ✨ Tạo {count} câu {label}
-        </Button>
-      )}
-      <p className="text-sm text-slate-500">
-        Câu hỏi chỉ dựa trên nội dung tài liệu. Mỗi câu có đáp án, lời giải thích và trích dẫn nguồn. Bạn có thể xem trước, sửa hoặc tạo lại từng câu.
-      </p>
-      {doc.status === 'analyzing' && <p className="text-sm text-slate-500">AI đang phân tích tài liệu ở chế độ nền — bạn vẫn có thể tạo câu hỏi ngay.</p>}
+        {error && (
+          <div className="p-5 md:p-6">
+            <ErrorBox message={error} onRetry={generate} />
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 p-5 md:px-6 dark:bg-slate-950/40">
+          {busy ? (
+            <div className="w-full space-y-3">
+              <div className="flex items-center gap-2 text-slate-950 dark:text-white">
+                <Spinner small /> {progress.msg}
+              </div>
+              <ProgressBar value={progress.total ? Math.max(5, (progress.done / progress.total) * 100) : 5} />
+              <Button variant="ghost" onClick={() => ctrl.current?.abort()}>
+                Hủy
+              </Button>
+            </div>
+          ) : (
+            <>
+              <p className="max-w-sm flex-1 text-sm text-slate-500">
+                Câu hỏi chỉ dựa trên tài liệu, câu nào cũng có đáp án, giải thích và nguồn. Bạn được xem trước, sửa hoặc tạo lại từng câu.
+                {doc.status === 'analyzing' && ' AI đang phân tích tài liệu ở chế độ nền, bạn vẫn tạo câu hỏi được ngay.'}
+              </p>
+              <Button variant="primary" size="lg" onClick={generate} className="w-full sm:w-auto">
+                Tạo {count} câu {label}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
     </Card>
   );
 }

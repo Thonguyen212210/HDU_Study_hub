@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Badge, Button, Card, EmptyState, MasteryBadge, Modal, PageHeader } from '../components/ui';
-import { DocStatus, EXT_ICON, startSample } from '../components/docs';
+import { DocStatus, FileBadge, startSample } from '../components/docs';
 import { UploadButton } from './Upload';
 import { useStore, updateDoc, removeDoc } from '../lib/store';
 import { answerFacts, mastery, questionCount } from '../lib/stats';
@@ -63,7 +63,7 @@ export function LibraryPage() {
               {list.map((d) => (
                 <Card key={d.id} className="flex flex-col p-4">
                   <a href={`#/doc/${d.id}`} className="flex flex-1 gap-3">
-                    <span className="text-4xl">{EXT_ICON[d.ext] ?? '📄'}</span>
+                    <FileBadge ext={d.ext} />
                     <div className="min-w-0 flex-1">
                       <h3 className="line-clamp-2 font-semibold">{d.title}</h3>
                       <div className="mt-1 flex flex-wrap gap-1.5">

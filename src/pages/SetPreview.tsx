@@ -85,74 +85,83 @@ export function SetPage({ id }: { id?: string }) {
 
   return (
     <div className="space-y-6">
-      <a href={set.docIds.length === 1 ? `#/doc/${set.docIds[0]}?tab=sets` : '#/review'} className="inline-flex min-h-[44px] items-center text-slate-500 hover:text-primary">
+      <a href={set.docIds.length === 1 ? `#/doc/${set.docIds[0]}?tab=sets` : '#/review'} className="inline-flex min-h-[44px] items-center text-slate-500 hover:text-slate-950 dark:hover:text-white">
         ← Quay lại
       </a>
       <div>
-        <h1 className="text-2xl font-bold">{set.title}</h1>
-        <p className="mt-1 text-slate-500">
+        <div className="eyebrow mb-2">{set.kind === 'mixed' ? 'Đề kiểm tra' : 'Bộ câu hỏi'}</div>
+        <h1 className="text-2xl font-semibold md:text-3xl">{set.title}</h1>
+        <p className="mt-2 text-slate-500">
           {set.questions.length} câu · {LEVEL_LABEL[set.level]} · tạo ngày {formatDate(set.createdAt)}
         </p>
       </div>
       {set.notice && <Notice tone="warn">{set.notice}</Notice>}
-
-      <Card className="space-y-5 p-5 md:p-6">
-        <Choice
-          label="Chế độ làm bài"
-          options={[
-            { value: 'practice', label: '🎯 Luyện tập (biết đúng/sai ngay)' },
-            { value: 'test', label: '⏱️ Kiểm tra (chấm khi nộp)' },
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
-        {mode === 'test' && <Choice label="Thời gian" options={[15, 30, 45].map((m) => ({ value: m, label: `${m} phút` }))} value={time} onChange={setTime} />}
-        <Button variant="primary" size="lg" onClick={start} disabled={!set.questions.length} className="w-full sm:w-auto">
-          ▶ Bắt đầu làm bài
-        </Button>
-      </Card>
-
       {error && <ErrorBox message={error} />}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">Xem trước bộ câu hỏi</h2>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={addMore} loading={adding}>
-            {adding ? 'Đang tạo câu hỏi…' : '+ Tạo thêm 5 câu'}
-          </Button>
-          <Button variant="ghost" onClick={() => setConfirmDel(true)}>
-            🗑️ Xóa bộ
-          </Button>
-        </div>
-      </div>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        {/* Cột phải (lên đầu trên màn hẹp): chọn chế độ và bắt đầu */}
+        <aside className="xl:sticky xl:top-8 xl:order-2">
+          <Card className="space-y-5 p-5">
+            <div className="eyebrow">Làm bài</div>
+            <Choice
+              label="Chế độ"
+              options={[
+                { value: 'practice', label: 'Luyện tập' },
+                { value: 'test', label: 'Kiểm tra' },
+              ]}
+              value={mode}
+              onChange={setMode}
+            />
+            <p className="-mt-2 text-sm text-slate-500">{mode === 'practice' ? 'Biết đúng/sai và xem giải thích ngay sau mỗi câu.' : 'Có đồng hồ đếm ngược, chấm điểm khi nộp bài.'}</p>
+            {mode === 'test' && <Choice label="Thời gian" options={[15, 30, 45].map((m) => ({ value: m, label: `${m} phút` }))} value={time} onChange={setTime} />}
+            <Button variant="primary" size="lg" onClick={start} disabled={!set.questions.length} className="w-full">
+              Bắt đầu làm bài →
+            </Button>
+          </Card>
+        </aside>
 
-      <ol className="space-y-3">
-        {set.questions.map((q, i) => (
-          <li key={q.id}>
-            <Card className="p-4 md:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <Badge tone="blue">Câu {i + 1}</Badge>
-                  <Badge>{q.type === 'mcq' ? 'Trắc nghiệm' : 'Điền khuyết'}</Badge>
-                  <Badge>{LEVEL_LABEL[q.level]}</Badge>
-                </div>
-                <div className="flex">
-                  <Button size="sm" variant="ghost" onClick={() => setEditing(q)}>
-                    ✏️ Sửa
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => regen(q)} disabled={busyId === q.id}>
-                    {busyId === q.id ? <Spinner small /> : '↻'} Tạo lại câu này
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => update(set.questions.filter((x) => x.id !== q.id))} aria-label="Xóa câu">
-                    🗑️
-                  </Button>
-                </div>
-              </div>
-              <QuestionPreview q={q} />
-            </Card>
-          </li>
-        ))}
-      </ol>
+        <section className="min-w-0 xl:order-1">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold">Xem trước ({set.questions.length} câu)</h2>
+            <div className="flex gap-2">
+              <Button variant="secondary" onClick={addMore} loading={adding}>
+                {adding ? 'Đang tạo câu hỏi…' : '+ Tạo thêm 5 câu'}
+              </Button>
+              <Button variant="ghost" onClick={() => setConfirmDel(true)}>
+                Xóa bộ
+              </Button>
+            </div>
+          </div>
+
+          <ol className="stagger space-y-3">
+            {set.questions.map((q, i) => (
+              <li key={q.id}>
+                <Card className="p-4 md:p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="font-mono text-sm font-semibold text-slate-950 dark:text-white">{String(i + 1).padStart(2, '0')}</span>
+                      <Badge>{q.type === 'mcq' ? 'Trắc nghiệm' : 'Điền khuyết'}</Badge>
+                      <Badge>{LEVEL_LABEL[q.level]}</Badge>
+                    </div>
+                    <div className="flex">
+                      <Button size="sm" variant="ghost" onClick={() => setEditing(q)}>
+                        Sửa
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => regen(q)} disabled={busyId === q.id}>
+                        {busyId === q.id ? <Spinner small /> : '↻'} Tạo lại
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => update(set.questions.filter((x) => x.id !== q.id))} aria-label="Xóa câu">
+                        Xóa
+                      </Button>
+                    </div>
+                  </div>
+                  <QuestionPreview q={q} />
+                </Card>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
 
       {editing && (
         <EditModal

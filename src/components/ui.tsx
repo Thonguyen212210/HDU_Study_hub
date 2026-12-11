@@ -135,8 +135,8 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-4 sm:items-center" onClick={onClose}>
-      <div className="card max-h-[90vh] w-full max-w-lg overflow-auto p-6" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+    <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-4 backdrop-blur-[2px] sm:items-center" onClick={onClose}>
+      <div className="card pop-in max-h-[90vh] w-full max-w-lg overflow-auto p-6" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <h2 className="mb-4 text-xl font-semibold">{title}</h2>
         {children}
         {footer && <div className="mt-6 flex flex-wrap justify-end gap-2">{footer}</div>}
@@ -262,7 +262,7 @@ export function Toasts() {
       {list.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto max-w-sm rounded-xl px-4 py-3 text-white shadow-lg ${t.tone === 'ok' ? 'bg-ok' : t.tone === 'bad' ? 'bg-bad' : 'bg-slate-950 dark:border dark:border-slate-700'}`}
+          className={`pop-in pointer-events-auto max-w-sm rounded-xl px-4 py-3 text-white shadow-lg ${t.tone === 'ok' ? 'bg-ok' : t.tone === 'bad' ? 'bg-bad' : 'bg-slate-950 dark:border dark:border-slate-700'}`}
         >
           {t.msg}
         </div>

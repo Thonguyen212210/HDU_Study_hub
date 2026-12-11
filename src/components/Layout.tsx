@@ -45,7 +45,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <a
               key={n.key}
               href={`#/${n.key === 'home' ? '' : n.key}`}
-              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-base font-medium transition ${
+              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-base font-medium transition-colors duration-150 ${
                 isActive(n.match) ? 'bg-slate-100 text-slate-950 dark:bg-slate-800 dark:text-white' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950 dark:hover:text-white dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
               aria-current={isActive(n.match) ? 'page' : undefined}
@@ -58,7 +58,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <p className="mt-auto px-2 text-sm text-slate-400">Học từ chính tài liệu của bạn.</p>
       </aside>
 
-      <main className="pb-safe mx-auto w-full max-w-6xl flex-1 px-4 pt-6 md:px-8 lg:pt-10">{children}</main>
+      <main className="pb-safe mx-auto w-full max-w-[1240px] min-w-0 flex-1 px-4 pt-8 md:px-8 lg:pt-10">{children}</main>
 
       {/* Thanh tab dưới trên máy tính bảng dọc */}
       <nav

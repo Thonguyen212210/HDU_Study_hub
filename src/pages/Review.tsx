@@ -110,81 +110,104 @@ export function ReviewPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader title="Ôn tập" subtitle="Chọn tài liệu và kiểu ôn, hoặc tạo đề kiểm tra từ nhiều tài liệu." />
 
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Ôn nhanh</h2>
-        <Card className="grid items-end gap-4 p-5 md:grid-cols-[1fr_auto_auto]">
-          <Select label="Tài liệu" value={quickDoc} onChange={setQuickDoc}>
-            {docs.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.title} ({d.subject})
-              </option>
-            ))}
-          </Select>
-          <Choice
-            options={[
-              { value: 'summary', label: 'Tóm tắt' },
-              { value: 'mcq', label: 'Trắc nghiệm' },
-              { value: 'fill', label: 'Điền khuyết' },
-            ]}
-            value={quickType}
-            onChange={setQuickType}
-          />
-          <Button variant="secondary" onClick={() => navigate(`/doc/${quickDoc}?tab=${quickType}`)} disabled={!quickDoc}>
-            Bắt đầu →
-          </Button>
-        </Card>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Tạo đề kiểm tra</h2>
-        <Card className="space-y-6 p-5 md:p-6">
-          <div>
-            <div className="mb-2 font-medium">Lấy câu hỏi từ tài liệu ({picked.length} đã chọn)</div>
-            <div className="grid max-h-64 gap-1 overflow-auto rounded-xl border border-slate-200 p-2 sm:grid-cols-2 dark:border-slate-700">
-              {docs.map((d) => (
-                <label key={d.id} className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg px-2 hover:bg-slate-50 dark:hover:bg-slate-800">
-                  <input
-                    type="checkbox"
-                    className="h-5 w-5 accent-primary"
-                    checked={picked.includes(d.id)}
-                    onChange={() => setPicked((p) => (p.includes(d.id) ? p.filter((x) => x !== d.id) : [...p, d.id]))}
-                  />
-                  <span className="min-w-0 flex-1 truncate">{d.title}</span>
-                  <span className="text-sm text-slate-500">{d.subject}</span>
-                </label>
-              ))}
+      <div className="stagger grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="min-w-0">
+          <Card className="overflow-hidden">
+            <div className="p-5 md:p-6">
+              <div className="eyebrow mb-1">Kết hợp trắc nghiệm và điền khuyết</div>
+              <h2 className="text-xl font-semibold">Tạo đề kiểm tra</h2>
             </div>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            <Choice label="Số câu trắc nghiệm" options={[0, 5, 10, 15, 20, 30].map((v) => ({ value: v, label: String(v) }))} value={mcqCount} onChange={setMcqCount} />
-            <Choice label="Số câu điền khuyết" options={[0, 5, 10, 15, 20].map((v) => ({ value: v, label: String(v) }))} value={fillCount} onChange={setFillCount} />
-          </div>
-          <Choice label="Mức độ" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
-          <Choice label="Thời gian làm bài" options={[15, 30, 45].map((m) => ({ value: m, label: `${m} phút` }))} value={time} onChange={setTime} />
-
-          {error && <ErrorBox message={error} onRetry={createTest} />}
-          {!picked.length && <Notice tone="warn">Hãy chọn ít nhất một tài liệu.</Notice>}
-
-          {busy ? (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-primary">
-                <Spinner small /> {progress.msg || 'Đang tạo câu hỏi…'}
+            <div className="divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+              <div className="p-5 md:p-6">
+                <div className="mb-2 font-medium">Lấy câu hỏi từ tài liệu ({picked.length} đã chọn)</div>
+                <div className="grid max-h-64 gap-1 overflow-auto sm:grid-cols-2">
+                  {docs.map((d) => (
+                    <label
+                      key={d.id}
+                      className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-3 transition-colors ${picked.includes(d.id) ? 'border-slate-950 dark:border-white' : 'border-slate-300 hover:border-slate-400 dark:border-slate-700'}`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="h-5 w-5 accent-primary"
+                        checked={picked.includes(d.id)}
+                        onChange={() => setPicked((p) => (p.includes(d.id) ? p.filter((x) => x !== d.id) : [...p, d.id]))}
+                      />
+                      <span className="min-w-0 flex-1 truncate text-slate-950 dark:text-white">{d.title}</span>
+                      <span className="text-sm text-slate-500">{d.subject}</span>
+                    </label>
+                  ))}
+                </div>
               </div>
-              <ProgressBar value={Math.max(5, progress.v)} />
-              <Button variant="ghost" onClick={() => ctrl.current?.abort()}>
-                Hủy
-              </Button>
+              <div className="grid gap-6 p-5 md:p-6 2xl:grid-cols-2">
+                <Choice label="Số câu trắc nghiệm" options={[0, 5, 10, 15, 20, 30].map((v) => ({ value: v, label: String(v) }))} value={mcqCount} onChange={setMcqCount} />
+                <Choice label="Số câu điền khuyết" options={[0, 5, 10, 15, 20].map((v) => ({ value: v, label: String(v) }))} value={fillCount} onChange={setFillCount} />
+                <Choice label="Mức độ" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
+                <Choice label="Thời gian làm bài" options={[15, 30, 45].map((m) => ({ value: m, label: `${m} phút` }))} value={time} onChange={setTime} />
+              </div>
+              {(error || !picked.length) && (
+                <div className="space-y-3 p-5 md:p-6">
+                  {error && <ErrorBox message={error} onRetry={createTest} />}
+                  {!picked.length && <Notice tone="warn">Hãy chọn ít nhất một tài liệu.</Notice>}
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 p-5 md:px-6 dark:bg-slate-950/40">
+                {busy ? (
+                  <div className="w-full space-y-3">
+                    <div className="flex items-center gap-2 text-slate-950 dark:text-white">
+                      <Spinner small /> {progress.msg || 'Đang tạo câu hỏi…'}
+                    </div>
+                    <ProgressBar value={Math.max(5, progress.v)} />
+                    <Button variant="ghost" onClick={() => ctrl.current?.abort()}>
+                      Hủy
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <p className="text-sm text-slate-500">
+                      {mcqCount + fillCount} câu · {time} phút · {picked.length} tài liệu
+                    </p>
+                    <Button variant="primary" size="lg" onClick={createTest} disabled={!picked.length || mcqCount + fillCount === 0} className="w-full sm:w-auto">
+                      Tạo đề kiểm tra
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
-          ) : (
-            <Button variant="primary" size="lg" onClick={createTest} disabled={!picked.length || mcqCount + fillCount === 0}>
-              📝 Tạo đề kiểm tra ({mcqCount + fillCount} câu)
+          </Card>
+        </section>
+
+        <aside>
+          <Card className="space-y-4 p-5">
+            <div>
+              <div className="eyebrow mb-1">Một tài liệu</div>
+              <h2 className="text-xl font-semibold">Ôn nhanh</h2>
+            </div>
+            <Select label="Tài liệu" value={quickDoc} onChange={setQuickDoc}>
+              {docs.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.title} ({d.subject})
+                </option>
+              ))}
+            </Select>
+            <Choice
+              label="Kiểu ôn"
+              options={[
+                { value: 'summary', label: 'Tóm tắt' },
+                { value: 'mcq', label: 'Trắc nghiệm' },
+                { value: 'fill', label: 'Điền khuyết' },
+              ]}
+              value={quickType}
+              onChange={setQuickType}
+            />
+            <Button variant="secondary" className="w-full" onClick={() => navigate(`/doc/${quickDoc}?tab=${quickType}`)} disabled={!quickDoc}>
+              Bắt đầu →
             </Button>
-          )}
-        </Card>
-      </section>
+          </Card>
+        </aside>
+      </div>
 
       <section>
         <h2 className="mb-3 text-xl font-semibold">Bộ câu hỏi đã tạo</h2>

@@ -92,7 +92,9 @@ export default function App() {
   return (
     <Layout>
       <ErrorBoundary inline key={route.path.join('/')}>
-        <Router />
+        <div className="page-enter">
+          <Router />
+        </div>
       </ErrorBoundary>
       {!onboarded && <Onboarding />}
       <Toasts />

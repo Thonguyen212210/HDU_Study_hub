@@ -16,8 +16,8 @@ export function Onboarding() {
     setProfile(skip ? { onboarded: true } : { name: name.trim(), grade, goal, minutesPerDay: minutes, onboarded: true });
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">
-      <div className="card w-full max-w-lg p-6 md:p-8" role="dialog" aria-modal="true" aria-label="Chào mừng">
+    <div className="fade-in fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4 backdrop-blur-[2px]">
+      <div className="card pop-in w-full max-w-lg p-6 md:p-8" role="dialog" aria-modal="true" aria-label="Chào mừng">
         <div className="mb-6 flex items-center justify-between">
           <div className="flex gap-1.5" aria-label={`Bước ${step + 1}/3`}>
             {[0, 1, 2].map((i) => (
@@ -30,21 +30,21 @@ export function Onboarding() {
         </div>
 
         {step === 0 && (
-          <>
+          <div key="s0" className="fade-in">
             <h2 className="text-2xl font-bold">Chào bạn! 👋</h2>
             <p className="mt-2 text-slate-500">StudyMate AI giúp bạn ôn tập từ chính tài liệu học. Bạn tên là gì?</p>
             <input className="input mt-5" placeholder="Tên của bạn" value={name} onChange={(e) => setName(e.target.value)} autoFocus onKeyDown={(e) => e.key === 'Enter' && setStep(1)} />
-          </>
+          </div>
         )}
         {step === 1 && (
-          <div className="space-y-5">
+          <div key="s1" className="fade-in space-y-5">
             <h2 className="text-2xl font-bold">Bạn đang học ở cấp nào?</h2>
             <Choice options={GRADES.map((g) => ({ value: g, label: g }))} value={grade} onChange={setGrade} />
             <Choice label="Mục tiêu của bạn" options={GOALS.map((g) => ({ value: g, label: g }))} value={goal} onChange={setGoal} />
           </div>
         )}
         {step === 2 && (
-          <div className="space-y-5">
+          <div key="s2" className="fade-in space-y-5">
             <h2 className="text-2xl font-bold">Mỗi ngày bạn học được bao lâu?</h2>
             <Choice
               options={[15, 30, 45, 60].map((m) => ({ value: m, label: `${m} phút` }))}
