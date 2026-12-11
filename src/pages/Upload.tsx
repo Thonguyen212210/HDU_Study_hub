@@ -105,7 +105,7 @@ export function UploadPage() {
             📋 Dán văn bản
           </Button>
         </div>
-        <button className="mt-4 min-h-[44px] px-2 text-primary underline-offset-4 hover:underline" onClick={startSample}>
+        <button className="mt-4 min-h-[44px] px-2 text-link underline-offset-4 hover:underline" onClick={startSample}>
           Dùng thử với tài liệu mẫu (Quang hợp)
         </button>
         <input ref={inputRef} type="file" multiple accept={ACCEPT} className="hidden" onChange={onInputChange} />

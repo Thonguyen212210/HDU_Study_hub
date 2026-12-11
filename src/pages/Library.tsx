@@ -49,7 +49,7 @@ export function LibraryPage() {
                 <button
                   key={s}
                   onClick={() => setSubject(s)}
-                  className={`min-h-[44px] rounded-full border px-4 ${subject === s ? 'border-primary bg-primary text-white' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800'}`}
+                  className={`min-h-[44px] rounded-xl border px-4 ${subject === s ? 'border-primary bg-primary text-on-primary' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800'}`}
                 >
                   {s === 'all' ? 'Tất cả' : s}
                 </button>

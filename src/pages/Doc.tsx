@@ -82,7 +82,7 @@ export function DocPage({ id }: { id?: string }) {
                   role="tab"
                   aria-selected={tab === t.key}
                   onClick={() => setTab(t.key)}
-                  className={`min-h-[48px] shrink-0 border-b-2 px-4 font-medium whitespace-nowrap ${tab === t.key ? 'border-primary text-primary dark:text-blue-300' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}
+                  className={`min-h-[48px] shrink-0 border-b-2 px-4 font-medium whitespace-nowrap ${tab === t.key ? 'border-primary text-primary' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`}
                 >
                   {t.label}
                 </button>
@@ -342,7 +342,7 @@ function ShortView({ data }: { data: ShortSummary }) {
     <ol className="space-y-3">
       {data.points.map((p, i) => (
         <li key={i} className="flex gap-3 leading-relaxed">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary">{i + 1}</span>
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-slate-300 font-mono text-sm font-semibold text-slate-950 dark:border-slate-700 dark:text-white">{i + 1}</span>
           <div>
             <Highlight text={p.text} keywords={p.keywords} />
             <Locator text={p.locator} />
@@ -479,7 +479,7 @@ function GenerateTab({ doc, type, presetSection }: { doc: DocRecord; type: 'mcq'
         {suggestion && suggestion !== level && (
           <p className="mt-2 text-sm text-slate-500">
             💡 Dựa trên kết quả gần đây, mức <b>{LEVEL_LABEL[suggestion]}</b> phù hợp với bạn.{' '}
-            <button className="min-h-[44px] text-primary hover:underline" onClick={() => setLevel(suggestion)}>
+            <button className="min-h-[44px] text-link hover:underline" onClick={() => setLevel(suggestion)}>
               Chọn mức này
             </button>
           </p>

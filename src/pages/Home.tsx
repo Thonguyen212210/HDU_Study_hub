@@ -29,7 +29,8 @@ export function HomePage() {
   return (
     <div className="space-y-8">
       <section>
-        <h1 className="text-2xl font-bold md:text-3xl">
+        <div className="eyebrow mb-2">StudyMate AI · Trợ lý ôn tập</div>
+        <h1 className="text-3xl font-semibold md:text-4xl">
           {greeting()}
           {profile.name ? `, ${profile.name}` : ''}! 👋
         </h1>
@@ -37,7 +38,9 @@ export function HomePage() {
       </section>
 
       {/* Luồng 3 bước */}
-      <Card className="p-5 md:p-6">
+      <Card className="overflow-hidden">
+        <div className="sunset-stripe" />
+        <div className="p-5 md:p-6">
         <ol className="grid gap-4 md:grid-cols-3">
           {[
             { n: 1, t: 'Tải tài liệu', d: 'PDF, Word, PowerPoint, Excel, ảnh hoặc dán văn bản' },
@@ -45,7 +48,7 @@ export function HomePage() {
             { n: 3, t: 'Làm bài & xem kết quả', d: 'Có đáp án, lời giải thích và nguồn trong tài liệu' },
           ].map((s) => (
             <li key={s.n} className="flex gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 font-bold text-primary dark:bg-primary/20 dark:text-blue-300">{s.n}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-300 font-mono font-semibold text-slate-950 dark:border-slate-700 dark:text-white">{s.n}</span>
               <div>
                 <div className="font-semibold">{s.t}</div>
                 <div className="text-sm text-slate-500 dark:text-slate-400">{s.d}</div>
@@ -58,6 +61,7 @@ export function HomePage() {
           <Button variant="secondary" size="lg" onClick={startSample}>
             ✨ Dùng thử với tài liệu mẫu
           </Button>
+        </div>
         </div>
       </Card>
 
@@ -116,7 +120,7 @@ export function HomePage() {
             <p className="text-slate-500">Tải tài liệu đầu tiên hoặc dùng thử tài liệu mẫu để bắt đầu ôn tập.</p>
           )}
           {!plan && usable.length > 0 && (
-            <button className="mt-3 min-h-[44px] text-primary hover:underline" onClick={() => navigate('/plan')}>
+            <button className="mt-3 min-h-[44px] text-link hover:underline" onClick={() => navigate('/plan')}>
               → Lập lộ trình ôn tập theo ngày
             </button>
           )}
@@ -136,7 +140,7 @@ export function HomePage() {
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Tài liệu gần đây</h2>
           {docs.length > 0 && (
-            <a href="#/library" className="flex min-h-[44px] items-center text-primary hover:underline">
+            <a href="#/library" className="flex min-h-[44px] items-center text-link hover:underline">
               Xem tất cả →
             </a>
           )}

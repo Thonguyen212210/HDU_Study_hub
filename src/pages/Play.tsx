@@ -309,7 +309,7 @@ function McqView({ q, a, revealed, onChoose }: { q: McqQuestion; a?: Ans; reveal
           else if (chosen) cls = 'border-primary bg-primary/10 dark:bg-primary/20';
           return (
             <button key={i} role="radio" aria-checked={chosen} onClick={() => onChoose(i)} className={`flex min-h-[56px] items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition ${cls}`}>
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg font-semibold ${chosen ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>{'ABCD'[i]}</span>
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg font-semibold ${chosen ? 'bg-primary text-on-primary' : 'bg-slate-100 dark:bg-slate-800'}`}>{'ABCD'[i]}</span>
               <span className="flex-1">{o}</span>
               {revealed && i === q.answerIndex && <span className="text-ok">✓</span>}
               {revealed && chosen && i !== q.answerIndex && <span className="text-bad">✗</span>}
@@ -361,7 +361,7 @@ function FillView({
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-xl border border-slate-300 p-1 dark:border-slate-700" role="radiogroup" aria-label="Cách trả lời">
           {(['type', 'bank'] as const).map((m) => (
-            <button key={m} role="radio" aria-checked={mode === m} onClick={() => onMode(m)} className={`min-h-[40px] rounded-lg px-3 ${mode === m ? 'bg-primary text-white' : ''}`}>
+            <button key={m} role="radio" aria-checked={mode === m} onClick={() => onMode(m)} className={`min-h-[40px] rounded-lg px-3 ${mode === m ? 'bg-primary text-on-primary' : ''}`}>
               {m === 'type' ? '⌨️ Tự gõ' : '🧩 Ngân hàng từ'}
             </button>
           ))}
@@ -403,7 +403,7 @@ function FillView({
                 key={w}
                 disabled={revealed}
                 onClick={() => onChange(w)}
-                className={`min-h-[48px] rounded-xl border-2 px-4 font-medium transition ${value === w ? 'border-primary bg-primary text-white' : 'border-slate-300 bg-white hover:border-primary dark:border-slate-700 dark:bg-slate-800'}`}
+                className={`min-h-[48px] rounded-xl border-2 px-4 font-medium transition ${value === w ? 'border-primary bg-primary text-on-primary' : 'border-slate-300 bg-white hover:border-primary dark:border-slate-700 dark:bg-slate-800'}`}
               >
                 {w}
               </button>

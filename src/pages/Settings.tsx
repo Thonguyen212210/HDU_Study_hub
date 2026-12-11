@@ -76,7 +76,6 @@ export function SettingsPage() {
           options={[
             { value: 'light', label: '☀️ Sáng' },
             { value: 'dark', label: '🌙 Tối' },
-            { value: 'system', label: '💻 Theo máy' },
           ]}
           value={settings.theme}
           onChange={(theme) => setSettings({ theme })}
@@ -160,7 +159,7 @@ export function SettingsPage() {
         <ol className="divide-y divide-slate-100 dark:divide-slate-800">
           {steps.map((s, i) => (
             <li key={s.name} className="flex gap-3 py-3">
-              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.status === 'ok' ? 'bg-ok text-white' : s.status === 'fail' ? 'bg-bad text-white' : s.status === 'running' ? 'animate-pulse bg-primary text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>
+              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.status === 'ok' ? 'bg-ok text-white' : s.status === 'fail' ? 'bg-bad text-white' : s.status === 'running' ? 'animate-pulse bg-primary text-on-primary' : 'bg-slate-200 dark:bg-slate-700'}`}>
                 {s.status === 'ok' ? '✓' : s.status === 'fail' ? '✗' : i + 1}
               </span>
               <div className="min-w-0 flex-1">

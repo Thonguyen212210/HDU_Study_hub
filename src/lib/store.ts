@@ -18,7 +18,7 @@ export interface AppState {
 
 export const DEFAULT_PROFILE: Profile = { name: '', grade: '', goal: '', minutesPerDay: 30, onboarded: false };
 export const DEFAULT_SETTINGS: Settings = {
-  theme: 'system',
+  theme: 'light',
   defaults: { count: 10, level: 'tron', summaryType: 'short', fillMode: 'type', timeLimit: 15 },
 };
 
@@ -93,7 +93,7 @@ export async function initStore() {
     attempts: attempts ?? [],
     plan: plan ?? null,
     profile: prof,
-    settings: { ...DEFAULT_SETTINGS, ...(settings ?? {}), defaults: { ...DEFAULT_SETTINGS.defaults, ...(settings?.defaults ?? {}) } },
+    settings: { ...DEFAULT_SETTINGS, ...(settings ?? {}), theme: settings?.theme === 'dark' ? 'dark' : 'light', defaults: { ...DEFAULT_SETTINGS.defaults, ...(settings?.defaults ?? {}) } },
     studyLog: studyLog ?? {},
   });
   if (changed) await persist(K.docs, fixed).catch(() => {});

@@ -30,8 +30,8 @@ export function ProgressPage() {
     [attempts],
   );
   const dark = document.documentElement.classList.contains('dark');
-  const axis = dark ? '#94a3b8' : '#64748b';
-  const grid = dark ? '#1e293b' : '#e2e8f0';
+  const axis = dark ? '#898989' : '#5a5a5a';
+  const grid = dark ? '#2a2a2a' : '#e8e8e8';
 
   if (!attempts.length) {
     return (
@@ -104,11 +104,11 @@ export function ProgressPage() {
                 <YAxis domain={[0, 10]} ticks={[0, 2, 4, 6, 8, 10]} tick={{ fill: axis, fontSize: 13 }} tickLine={false} axisLine={false} />
                 <Tooltip
                   cursor={{ stroke: axis, strokeDasharray: '4 4' }}
-                  contentStyle={{ borderRadius: 12, border: `1px solid ${grid}`, background: dark ? '#0f172a' : '#fff', color: dark ? '#f1f5f9' : '#0f172a' }}
+                  contentStyle={{ borderRadius: 8, border: `1px solid ${grid}`, background: dark ? '#141414' : '#fff', color: dark ? '#f5f5f5' : '#080808' }}
                   formatter={(v) => [`${v}/10`, 'Điểm']}
                   labelFormatter={(_l, p) => (p?.[0]?.payload ? `${p[0].payload.date} · ${p[0].payload.title}` : '')}
                 />
-                <Line type="monotone" dataKey="score" stroke="#2563EB" strokeWidth={2} dot={{ r: 4, fill: '#2563EB', stroke: dark ? '#0f172a' : '#fff', strokeWidth: 2 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="score" stroke={dark ? '#f5f5f5' : '#080808'} strokeWidth={2} dot={{ r: 4, fill: dark ? '#f5f5f5' : '#080808', stroke: dark ? '#141414' : '#fff', strokeWidth: 2 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>

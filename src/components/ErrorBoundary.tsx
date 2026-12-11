@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; inline?: boo
           <h2 className="text-xl font-semibold">Có lỗi khi hiển thị màn hình này</h2>
           <p className="mt-2 text-slate-500">Dữ liệu của bạn vẫn an toàn. Hãy thử lại hoặc quay về Trang chủ.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <button className="min-h-[44px] rounded-xl bg-primary px-4 font-medium text-white" onClick={() => this.setState({ error: null })}>
+            <button className="min-h-[44px] rounded-xl bg-primary px-4 font-medium text-on-primary" onClick={() => this.setState({ error: null })}>
               Thử lại
             </button>
             <button

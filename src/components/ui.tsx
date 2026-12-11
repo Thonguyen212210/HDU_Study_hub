@@ -14,9 +14,9 @@ export function Button({
   const base = 'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50 select-none';
   const sizes = { sm: 'min-h-[44px] px-3 text-sm', md: 'min-h-[44px] px-4 text-base', lg: 'min-h-[56px] px-6 text-lg' };
   const variants: Record<BtnVariant, string> = {
-    primary: 'bg-primary text-white shadow-sm hover:bg-primary-dark active:scale-[0.98]',
-    secondary: 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
-    ghost: 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
+    primary: 'border border-primary bg-primary text-on-primary hover:bg-primary-dark active:scale-[0.98]',
+    secondary: 'border border-slate-300 bg-white text-slate-950 hover:border-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-white',
+    ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
     danger: 'border border-bad/40 bg-white text-bad hover:bg-red-50 dark:bg-slate-900 dark:hover:bg-red-950/40',
     success: 'bg-ok text-white hover:brightness-95',
   };
@@ -50,7 +50,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
+        <h1 className="text-3xl font-semibold md:text-4xl">{title}</h1>
         {subtitle && <p className="mt-1 text-slate-500 dark:text-slate-400">{subtitle}</p>}
       </div>
       {action}
@@ -99,7 +99,7 @@ export function ErrorBox({ message, onRetry, showLogCopy }: { message: string; o
 
 export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | 'ok'; children: ReactNode }) {
   const tones = {
-    info: 'border-primary/30 bg-blue-50 text-blue-900 dark:bg-blue-950/30 dark:text-blue-100',
+    info: 'border-slate-300 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100',
     warn: 'border-warn/40 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100',
     ok: 'border-ok/30 bg-green-50 text-green-900 dark:bg-green-950/30 dark:text-green-100',
   };
@@ -108,13 +108,13 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
 
 export function Badge({ tone = 'slate', children, className = '' }: { tone?: 'slate' | 'blue' | 'ok' | 'bad' | 'warn'; children: ReactNode; className?: string }) {
   const tones = {
-    slate: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-    blue: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200',
+    slate: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+    blue: 'border border-slate-300 bg-white text-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white',
     ok: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200',
     bad: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200',
     warn: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200',
   };
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-medium ${tones[tone]} ${className}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[0.8rem] font-semibold ${tones[tone]} ${className}`}>{children}</span>;
 }
 
 export function ProgressBar({ value, tone = 'primary' }: { value: number; tone?: 'primary' | 'ok' | 'warn' | 'bad' }) {
@@ -159,8 +159,8 @@ export function Choice<T extends string | number>({ options, value, onChange, la
             onClick={() => onChange(o.value)}
             className={`min-h-[44px] rounded-xl border px-4 text-base transition ${
               value === o.value
-                ? 'border-primary bg-primary/10 font-semibold text-primary dark:bg-primary/20 dark:text-blue-300'
-                : 'border-slate-300 bg-white hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800'
+                ? 'border-primary bg-primary font-medium text-on-primary'
+                : 'border-slate-300 bg-white text-slate-950 hover:border-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-white'
             }`}
           >
             {o.label}
@@ -262,7 +262,7 @@ export function Toasts() {
       {list.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto max-w-sm rounded-xl px-4 py-3 text-white shadow-lg ${t.tone === 'ok' ? 'bg-ok' : t.tone === 'bad' ? 'bg-bad' : 'bg-slate-800'}`}
+          className={`pointer-events-auto max-w-sm rounded-xl px-4 py-3 text-white shadow-lg ${t.tone === 'ok' ? 'bg-ok' : t.tone === 'bad' ? 'bg-bad' : 'bg-slate-950 dark:border dark:border-slate-700'}`}
         >
           {t.msg}
         </div>

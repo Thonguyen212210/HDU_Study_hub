@@ -34,10 +34,11 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen lg:flex">
       {/* Thanh bên trên laptop */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 lg:flex dark:border-slate-800 dark:bg-slate-900">
+      <div className="sunset-stripe fixed inset-x-0 top-0 z-50" aria-hidden="true" />
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-300 bg-white px-4 py-6 lg:flex dark:border-slate-800 dark:bg-slate-900">
         <a href="#/" className="mb-8 flex items-center gap-2 px-2">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-xl text-white">✦</span>
-          <span className="text-xl font-bold">StudyMate AI</span>
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-xl text-on-primary">✦</span>
+          <span className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white">StudyMate AI</span>
         </a>
         <nav className="flex flex-col gap-1" aria-label="Điều hướng chính">
           {NAV.map((n) => (
@@ -45,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
               key={n.key}
               href={`#/${n.key === 'home' ? '' : n.key}`}
               className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-base font-medium transition ${
-                isActive(n.match) ? 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-blue-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                isActive(n.match) ? 'bg-slate-100 text-slate-950 dark:bg-slate-800 dark:text-white' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950 dark:hover:text-white dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
               aria-current={isActive(n.match) ? 'page' : undefined}
             >
@@ -61,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Thanh tab dưới trên máy tính bảng dọc */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-900/95"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-slate-300 bg-white/95 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-900/95"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         aria-label="Điều hướng chính"
       >
@@ -69,7 +70,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <a
             key={n.key}
             href={`#/${n.key === 'home' ? '' : n.key}`}
-            className={`flex min-h-[64px] flex-col items-center justify-center gap-1 text-xs font-medium sm:text-sm ${isActive(n.match) ? 'text-primary dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'}`}
+            className={`flex min-h-[64px] flex-col items-center justify-center gap-1 text-xs font-medium sm:text-sm ${isActive(n.match) ? 'text-slate-950 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}
             aria-current={isActive(n.match) ? 'page' : undefined}
           >
             <Icon d={n.icon} />

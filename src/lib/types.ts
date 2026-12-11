@@ -178,7 +178,7 @@ export interface Defaults {
 }
 
 export interface Settings {
-  theme: 'light' | 'dark' | 'system';
+  theme: 'light' | 'dark';
   defaults: Defaults;
 }
 

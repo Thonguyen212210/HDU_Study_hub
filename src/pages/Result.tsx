@@ -131,7 +131,7 @@ export function ResultPage({ id }: { id?: string }) {
               ['flagged', `Đã đánh dấu (${flagged.length})`],
             ] as const
           ).map(([k, l]) => (
-            <button key={k} onClick={() => setFilter(k)} className={`min-h-[44px] rounded-full border px-4 text-sm ${filter === k ? 'border-primary bg-primary text-white' : 'border-slate-300 dark:border-slate-700'}`}>
+            <button key={k} onClick={() => setFilter(k)} className={`min-h-[44px] rounded-xl border px-4 text-sm ${filter === k ? 'border-primary bg-primary text-on-primary' : 'border-slate-300 dark:border-slate-700'}`}>
               {l}
             </button>
           ))}
@@ -203,8 +203,8 @@ function ReviewItem({ q, attempt, n }: { q: Question; attempt: Attempt; n: numbe
           </p>
         )}
         {more ? (
-          <div className="mt-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/30">
-            <p className="font-semibold text-primary">Giải thích thêm</p>
+          <div className="mt-3 rounded-2xl border border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950">
+            <p className="eyebrow">Giải thích thêm</p>
             <p className="mt-1 leading-relaxed whitespace-pre-line">{more.explanation}</p>
             {more.sourceQuote && (
               <p className="mt-2 text-sm text-slate-500 italic">
